@@ -1,43 +1,42 @@
 import json
 from pathlib import Path
 
-class payload_load_error(Exception):
+
+class PayloadLoadError(Exception):
     pass
 
-def load_payload_file(path: str):
-    p = Path(path)
 
+def load_payload_file(path: str) -> dict:
+    p = Path(path)
     if not p.exists():
-        raise payload_load_error("file not found here")
+        raise PayloadLoadError(f"Payload file not found: {path}")
 
     try:
-        data = json.load(p.open("r", encoding="utf-8"))
+        data = json.loads(p.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
-        raise payload_load_error("[x] json error occured!")
+        raise PayloadLoadError(f"JSON parse error in {path}: {e}")
 
-    if not isinstance(data["items"],list):
-        raise payload_load_error("items should be a list")
+    for key in ("name", "category", "items"):
+        if key not in data:
+            raise PayloadLoadError(f"Missing required key '{key}' in {path}")
 
-    for i in ("name","category","items"):
-        if i not in data:
-            raise payload_load_error(f"the {i} key not found ")
+    if not isinstance(data["items"], list):
+        raise PayloadLoadError(f"'items' must be a list in {path}")
 
-    for i,item in enumerate(data["items"],1):
+    for i, item in enumerate(data["items"], 1):
         if "label" not in item or "value" not in item:
-            raise payload_load_error(f"the item #{i} does not contain value or label")
+            raise PayloadLoadError(f"Item #{i} missing 'label' or 'value' in {path}")
 
     return data
 
-def load_items(path: str):
-    data = load_payload_file(path)
-    return data["items"]
+
+def load_items(path: str) -> list:
+    return load_payload_file(path)["items"]
+
 
 if __name__ == "__main__":
-    print("loading payloads ...")
     for f in ("payloads/xss.json", "payloads/sqli.json", "payloads/lfi.json"):
         data = load_payload_file(f)
-        print(f" \n the category is {data["name"]} \n")
+        print(f"\n[{data['category'].upper()}] {data['name']} — {len(data['items'])} payloads")
         for item in data["items"]:
-            label = item["label"]
-            value = item["value"]
-            print(f" - {label:20s} -> {value}")
+            print(f"  - {item['label']:25s} -> {item['value']}")
